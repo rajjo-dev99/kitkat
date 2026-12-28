@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KitKat: split a song into its layers</title>
+<meta name="description" content="Split a song into vocals, drums, bass and music. Runs on your own device.">
+<meta name="theme-color" content="#f8fafb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222c37" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="empty">
+
+<header class="bar">
+  <span class="brand">KitKat</span>
+  <div class="about">
+    <h1 id="song">Split a song into its layers</h1>
+    <p id="status" role="status"></p>
+  </div>
+  <p id="facts" title="Estimated tempo and key"></p>
+  <div class="tools pick">
+    <div class="choice" id="modes" role="radiogroup" aria-label="Quality"></div>
+    <label class="btn main" for="file">Choose a song</label>
+    <input type="file" id="file" accept="audio/*,video/mp4,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.aif,.aiff">
+  </div>
+  <div class="tools save">
+    <div class="choice" role="radiogroup" aria-label="File format">
+      <label><input type="radio" name="format" value="wav" checked><span>WAV</span></label>
+      <label><input type="radio" name="format" value="mp3"><span>MP3</span></label>
+    </div>
+    <button type="button" class="btn" id="saveMix" title="Download what you hear, with mutes and volumes">Save mix</button>
+    <button type="button" class="btn main" id="saveAll" title="Download every layer in one ZIP">Save all</button>
+  </div>
+  <button type="button" class="btn" id="cancel">Cancel</button>
+  <button type="button" class="btn" id="again">New song</button>
+  <progress id="progress" max="1" value="0" aria-label="Separation progress"></progress>
+</header>
+
+<main>
+  <div class="note" id="offer" role="status" hidden>
+    <p id="offerText"></p>
+    <button type="button" class="btn main" id="switch">Switch to Fast</button>
+  </div>
+  <p class="note error" id="error" role="alert" hidden></p>
+  <section class="lanes" id="lanes" aria-label="Layers"></section>
+</main>
+
+<footer class="transport">
+  <button type="button" class="play" id="play" aria-label="Play">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg>
+  </button>
+  <output id="now">0:00</output>
+  <input type="range" id="seek" min="0" max="1" step="any" value="0" aria-label="Position in the song">
+  <output id="length">0:00</output>
+</footer>
+
+<div class="dropveil" aria-hidden="true"><span>Drop to split this song</span></div>
+
+<script type="module" src="app.js"></script>
+<noscript>KitKat needs JavaScript to run.</noscript>
+</body>
+</html>
